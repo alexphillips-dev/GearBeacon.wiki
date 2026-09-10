@@ -1,0 +1,142 @@
+This reference describes the first-party HTTP API used by GearBeacon 1.2.0's browser UI. It is an owner API for a private installation, not a hosted public API. Use the [server source](https://github.com/alexphillips-dev/GearBeacon/blob/main/backend/src/index.ts) and [browser client](https://github.com/alexphillips-dev/GearBeacon/blob/main/web/app.js) for complete field schemas when building a client, and check capabilities instead of assuming a newer feature exists on an older server.
+
+## Sessions, CSRF, and errors
+
+In authenticated modes, only health endpoints and owner authentication bootstrap routes are available without an owner session. `GET /api/auth/status` reports setup/authentication state. `POST /api/auth/setup` takes `{ "setupToken": "...", "password": "..." }`; `POST /api/auth/login` takes `{ "password": "..." }`. Successful setup/login sets a session cookie and returns `csrfToken` and `sessionExpiresAt`.
+
+Keep the cookie for subsequent requests and send `X-CSRF-Token` for state-changing authenticated calls. JSON requests use `Content-Type: application/json`. Host/origin checks apply independently of login. Protect cookies/tokens as credentials; do not embed a real password in command examples or public scripts.
+
+| Status | Typical meaning |
+|---|---|
+| 400 | Invalid fields, unsupported filter, or incompatible import |
+| 401 | Missing/invalid owner session or rejected login |
+| 403 | Invalid CSRF token or disallowed origin |
+| 404 | Missing route/product/watch/collection |
+| 409 | Conflicting membership/name/state or disabled/incomplete test channel |
+| 421 | Disallowed request Host |
+| 428 | Owner setup required |
+| 429 | Authentication rate limit |
+| 502 / 503 | Upstream operation failed / health not ready |
+
+Read the response's `error` message; status depends on the endpoint. Do not disable security checks to work around a client error.
+
+## Regions and product identities
+
+Use `?region=us`, `ca`, `eu`, or `uk` for regional endpoints and an enabled region. Treat a returned `slug` as an **opaque identity**; URL-encode it in path parameters. Exact variants also expose `parentSlug`, `variantId`, `variantSlug`, and `sku`. Use the returned `url` for the Store link rather than constructing one from the identity.
+
+`GET /api/products` normally includes parent products and watched variants. `includeVariants=1` includes all retained variants; `watchOnly=1` restricts to watched products. Product details expose parent/variant choices. Existing parent identities remain supported.
+
+## Endpoint map
+
+### Health, owner access, and configuration
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/healthz`, `/readyz` | Liveness and all-region readiness |
+| GET | `/api/status`, `/api/health` | Regional status and detailed health |
+| GET | `/api/auth/status` | Authentication/bootstrap state and current session CSRF token |
+| POST | `/api/auth/setup`, `/api/auth/login`, `/api/auth/logout` | Create owner, sign in, revoke current session |
+| GET / DELETE | `/api/auth/sessions`, `/api/auth/sessions/:id` | List sessions / revoke a selected session |
+| PUT | `/api/auth/password` | Change owner password |
+| GET / PUT | `/api/config` | Read sanitized configuration / save supported settings |
+| POST | `/api/config/validate` | Validate proposed configuration |
+| POST | `/api/onboarding/complete` | Complete guided setup |
+
+### Products, watches, and collections
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/products`, `/api/products/:slug` | Catalog and product details; details accept `days=7`, `30`, or `90` (default 30) |
+| GET | `/api/watchlist` | Watched products |
+| POST | `/api/watch/add` | Atomically add/reuse a watch and optional collection membership |
+| POST | `/api/watch` | Add/update a watch with an optional rule |
+| DELETE | `/api/watch/:slug` | Remove the watch and its collection memberships |
+| GET / PUT | `/api/watch/:slug/rules` | Read / update watch rules |
+| POST | `/api/watch/:slug/preview` | Evaluate an unsaved rule without recording an event or sending |
+| POST | `/api/watch/bulk` | `slugs` plus `action`: `pause`, `resume`, `remove`, `purchased`, or `wanted`; pause can include `minutes` |
+| POST | `/api/watch/import/preview`, `/api/watch/import` | Resolve import content / add confirmed `slugs` |
+| GET / POST | `/api/collections` | Read workspace/capabilities / create collection |
+| PUT / DELETE | `/api/collections/:id` | Edit or archive / delete a project |
+| PUT | `/api/watch/:slug/collections` | Assign a watch's collection memberships |
+| PUT / DELETE / POST | `/api/collections/:id/items/:slug` | Update plan / remove membership / restore an absent membership |
+| POST | `/api/check` | Manually check the selected Store |
+
+### Activity and notifications
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/events` | Recent regional events |
+| GET | `/api/activity`, `/api/activity/:id` | Paginated confirmed events / event evidence and delivery outcomes |
+| GET | `/api/activity/export` | Filtered CSV or JSON export |
+| GET / PUT | `/api/notifications/preferences` | Read / update event and channel preferences |
+| GET | `/api/notifications/preview` | Delivery-scheduling preview |
+| GET | `/api/notifications/email-preview` | Render email preview |
+| POST | `/api/notifications/test` | Send a test; optional `channel` selects one configured channel |
+| GET | `/api/notifications/log` | Recent delivery log; `limit` 1–200, default 50 |
+| POST | `/api/notifications/retry-failed` | Owner-controlled failed-delivery retry |
+
+### Operations, data, and updates
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/operations`, `/api/logs` | Operational overview / filtered logs |
+| POST | `/api/operations/diagnostics` | Run installation diagnostics |
+| GET | `/api/operations/support-bundle` | Download redacted diagnostics |
+| GET | `/api/data/info` | Storage, integrity, and recovery information |
+| POST | `/api/data/backup` | Create validated manual backup |
+| POST | `/api/data/test-restore` | Non-destructive test; `location` is `primary` or `secondary`, optional existing `filename` |
+| GET | `/api/data/export` | Download portable recovery JSON |
+| POST | `/api/data/export/encrypted` | Download encrypted export using `passphrase` |
+| POST | `/api/data/preview`, `/api/data/import` | Preview / apply recovery content; use `backup` plus optional `passphrase` for encrypted content |
+| GET | `/api/update/check` | Read release/update information |
+| POST | `/api/update/prepare` | Create validated pre-update backup and return manual update guidance |
+
+Mock-only fixture routes are development controls and are not part of the normal owner API. There is no endpoint that silently installs a new application release.
+
+## Adding to a collection
+
+For `POST /api/watch/add?region=us`, use returned identifiers:
+
+```json
+{
+  "slug": "RETURNED_WATCH_ID",
+  "collectionId": "RETURNED_COLLECTION_ID",
+  "quantity": 2
+}
+```
+
+Omit the collection fields for an ordinary watch. Use `collectionName` instead of `collectionId` to create a project. Do not send both. Quantity belongs to a collection membership; an existing membership retains its quantities/payments. The response includes `alreadyWatched`, `alreadyMember`, and the current workspace.
+
+`POST /api/collections` accepts `name`, existing watched `slugs`, and optional `budget`. `PUT /api/collections/:id` can update `name`, `budget`, `notifyReady`, `alertsOnly`, and `archived`, plus replace `slugs` or append `addSlugs` (not both). A region supports at most 50 collections, and a collection at most 1,000 members.
+
+## Updating a purchase plan
+
+For `PUT /api/collections/:id/items/:slug?region=us`:
+
+```json
+{
+  "quantity": 2,
+  "purchasedQuantity": 1,
+  "paidTotal": 80.00,
+  "targetPrice": 90.00
+}
+```
+
+Desired quantity is 1–1,000 and purchased quantity cannot exceed it. `paidTotal` is the **combined** amount paid for purchased units, not a per-unit price; `null` means unknown. `targetPrice` is optional and shared with the watch across all collections. A cleared target disables the watch's combined available-at-target condition. Money uses the selected region's currency; no conversion or checkout fee calculation occurs.
+
+Deleting this item URL removes only that membership. Posting a validated plan to it restores an absent membership and rejects a conflicting existing one. Collections return pricing/planning/readiness details, and `GET /api/collections` advertises `capabilities.memberEditing`, `purchasePlanning`, and `watchWorkflow`.
+
+Product/collection workspace responses also include `overview` with ready watch IDs, target-matching watch IDs, and ready collection IDs. Use the returned workspace after a mutation rather than guessing readiness locally.
+
+## Activity queries and limits
+
+```text
+GET /api/activity?scope=all&type=restock&delivery=sent&page=1&limit=20
+GET /api/activity/export?region=us&from=2026-09-01&to=2026-09-07&format=json
+```
+
+Supported parameters include `scope` (enabled region or `all`, with `region` as an alternative), `search`, `type`, `delivery`, `from`, `to`, `page`, and `limit`. Delivery filters are `all`, `sent`, `pending`, `failed`, and `not-sent`. Types are `all`, `restock`, `sold_out`, `price_change`, `status_change`, `new_product`, and `collection_ready`.
+
+The API clamps integer page sizes to 10–100 and defaults to 20; the UI offers 20/50/100. Responses contain `events`, `count`, `page`, `limit`, `pages`, and normalized filters. Date-only values use UTC day boundaries; a date-only `to` includes that calendar day via an exclusive next-day boundary. ISO timestamp upper bounds are exclusive.
+
+Exports ignore pagination and include at most 10,000 filtered events; JSON reports `truncated`. Watchlist import requests are limited to 256 KiB and up to 1,000 selected products, while full recovery preview/import requests allow up to 256 MiB. Treat all exported owner data as private.
