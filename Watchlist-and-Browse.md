@@ -39,3 +39,16 @@ The Watchlist overview counts unique watches with remaining demand across active
 ## Rules and history
 
 Use a watch's **Alert rules** for targets, event choices, and pauses. [Alerts and notifications](https://github.com/alexphillips-dev/GearBeacon/wiki/Alerts-and-Notifications) explains how these interact with collection overrides. [Stock insights](https://github.com/alexphillips-dev/GearBeacon/wiki/Stock-Insights-and-Monitoring) explains confirmed prices, observed availability, and unknown history.
+
+## Named views and compact Watchlist (current dev checkout)
+
+These controls are in the current development checkout and are not in the published v1.2.0 download.
+
+- Set your filters and sorting, then choose **Save view** and enter a name. Select it from **Saved view** to apply it. **Current filters** means the visible settings do not match a saved view.
+- **Manage views** lets you rename or delete a view. In Edit, select **Replace with the filters currently shown behind this dialog** to save different filters; leaving it unchecked only changes the name.
+- Watchlist views retain search, status, category, sorting, collection, overview filter, grouping, and **Cards / Compact list** layout. Browse views retain search, category, availability, Watching/Not watched, and sorting.
+- The installation stores up to **30 views per regional Store** across Watchlist and Browse. They are available to the owner on other browsers/devices and are included in database backups and recovery exports. Applying a view is a per-browser action; another device is not forced into that view.
+- Simultaneous edits are checked against the saved revision. If another device changes a view, reopen it before saving. Deleted-collection views display an explanation; choose valid filters and replace the view's filters.
+- Compact list keeps thumbnails, prices, availability, collection membership, alert summaries, and actions visible. It applies to collection cards too and adapts to narrow screens. Changing views never changes watches, purchases, or alert rules.
+
+Saved view names and search terms are private owner data. Support bundles exclude them; recovery exports include them, so protect exports like other watchlist data.

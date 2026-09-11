@@ -58,3 +58,15 @@ Cancelled pending/failed jobs are not replayed merely because a pause, purchase,
 ## Operational alerts
 
 Settings can enable alerts for repeated monitoring failures, exhausted notification delivery attempts, backup failures, and low disk space. These switches default on, but delivery still needs a configured channel. Operations also shows the problem in the dashboard. A broken channel cannot be relied on to report its own failure successfully.
+
+## Effective summaries and Why? (current dev checkout)
+
+The current development checkout adds a saved-rule summary to watch and collection cards, with **Why?** opening an accessible explanation. This is not included in the published v1.2.0 download.
+
+The explanation distinguishes rule configuration from notification delivery:
+
+- **Current rules:** purchased/paused/disabled state, inherited global choices, targets, active collection-only overrides, and enabled server channels. All activity can override individual pauses and event filters, but purchased watches and active collection-only suppression still take precedence. Pausing an item does not pause collection readiness.
+- **Delivery timing:** a preview for a new matching event using the installation's notification time zone. It identifies immediate restocks, grouping, quiet hours, or digest timing and lists active repeat-event cooldowns. This preview does not enqueue anything.
+- **Actual notification jobs:** up to 20 recent pending, processing, or failed jobs for that specific watch/collection in the selected Store. These show the channel, job state, timing, and attempts. Jobs already queued can differ from the current rule configuration; use Activity and Operations for history and retry actions.
+
+An enabled rule does not mean an alert is queued, that a target is currently met, or that stock is guaranteed. With no enabled server channel, the summary explains the delivery limitation. Browser popups still require an open page and permission. Changing a collection override refreshes its members' summaries immediately.

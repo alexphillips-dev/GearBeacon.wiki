@@ -140,3 +140,24 @@ Supported parameters include `scope` (enabled region or `all`, with `region` as 
 The API clamps integer page sizes to 10–100 and defaults to 20; the UI offers 20/50/100. Responses contain `events`, `count`, `page`, `limit`, `pages`, and normalized filters. Date-only values use UTC day boundaries; a date-only `to` includes that calendar day via an exclusive next-day boundary. ISO timestamp upper bounds are exclusive.
 
 Exports ignore pagination and include at most 10,000 filtered events; JSON reports `truncated`. Watchlist import requests are limited to 256 KiB and up to 1,000 selected products, while full recovery preview/import requests allow up to 256 MiB. Treat all exported owner data as private.
+
+## Saved views and alert explanations (current dev checkout)
+
+These additive endpoints are present on current `dev`, not the published v1.2.0 binary. They use the existing owner session/origin/CSRF protections and `?region=` convention.
+
+| Method | Path | Contract |
+|---|---|---|
+| GET | `/api/views` | `{views:[...]}` for this regional Store |
+| POST | `/api/views` | `{name,scope,filters}`; scope is `watchlist` or `browse`; returns `{ok,view,views}` |
+| PUT | `/api/views/:id` | `{revision,name,filters?}`; omitted filters retain the saved filters |
+| DELETE | `/api/views/:id` | JSON body `{revision}`; removes the view, preserving watches/rules |
+| GET | `/api/watch/:slug/alerts` | Effective configuration, schedule previews, real jobs and cooldowns for a watched product |
+| GET | `/api/collections/:id/alerts` | The equivalent explanation for a collection |
+
+Views have `id`, `name`, `scope`, `region`, `revision`, and `filters`. Names are printable, at most 80 characters, and unique without case distinctions within each scope/Store. Limit: 30 views per Store, both scopes combined. Missing regional IDs return 404; duplicate names or stale revision edits/deletes return 409. Invalid filters/limits return 400. Each successful edit advances the revision. Store the returned revision and reopen after conflicts rather than overwriting another device's work.
+
+Common filters: `search`, `category`, `sort` (`name`, `price-low`, `price-high`, `availability`; Watchlist also allows `changed`, `added`). Watchlist additionally accepts `status` (`all`, `in`, `out`, `paused`, `purchased`, `wanted`), `collection` (`all`, `none`, or an existing collection ID), `overview` (`all`, `ready`, `target`, `collections`), `groupCollections` (boolean), and `layout` (`cards`, `compact`). Browse uses `availability` (`all`, `in`, `out`, `soon`, `unlisted`) and `watching` (`all`, `watched`, `unwatched`). The all-category value is `all` for Watchlist and `All` for Browse. Search is limited to 200 characters; category to 100.
+
+Watched products and collections include `alertSummary`. Workspace responses include a `watchAlerts` map so member summaries can refresh after collection changes. Explanation `configuration` describes saved effective rules; `plans` previews timing for new events; `delivery` contains up to 20 actual pending/processing/failed jobs; `cooldowns` gives active repeat-event limits. Do not render configuration as a queued job. Endpoints never expose channel credentials or notification URLs.
+
+`GET /healthz` additionally reports `packageVersion` (standalone build metadata, falling back to the application version). Verify `version` as well as package metadata; a metadata file alone does not establish which executable is running. These changes use existing settings storage (`owner_views`), with no schema/export-format increment.

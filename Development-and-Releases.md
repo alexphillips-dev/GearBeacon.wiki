@@ -73,3 +73,7 @@ Prerelease tags belong on **dev** and do not move the stable `latest` container 
 Real-host installation, upgrade, rollback, manual accessibility, and 24–48 hour soak testing are **recommended additional validation**, not release prerequisites. Missing optional evidence does not require a waiver; never report unperformed checks as passed.
 
 Stable archives are currently unsigned and macOS packages are not notarized. Checksums, SBOMs, and artifact attestations have distinct purposes and do not constitute native application signing. See [published releases](https://github.com/alexphillips-dev/GearBeacon/releases) for actual artifacts and [Updates](https://github.com/alexphillips-dev/GearBeacon/wiki/Updates-and-Rollback) for owner-controlled installation.
+
+## Current dev regression coverage
+
+`npm test` also runs `scripts/views-alerts-test.mjs` for named-view validation, revision conflicts, region boundaries, persistence/import, alert precedence, schedules, and actual queued jobs. Browser checks cover saved-view editing/applying/deleting, compact layout at desktop/mobile/200% equivalent widths, both themes, accessible explanations, Escape and focus restoration. `npm run test:update-helpers` uses temporary packages and mocked service/download/Compose commands to exercise successful updates and failures; on Windows it also requires Git Bash for Unix helper fixtures. These deterministic fixtures are not evidence of a real-host update or a Docker daemon deployment.

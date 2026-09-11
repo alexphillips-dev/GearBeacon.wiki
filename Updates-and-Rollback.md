@@ -1,5 +1,7 @@
 GearBeacon checks for releases and prepares backups, but **never silently downloads or installs an application update**. Choose the target version and follow the procedure for the installation you actually use.
 
+> Helper changes described as **current checkout** below are unreleased development work. The scripts bundled inside the published v1.2.0 archives retain their original behavior; those older helpers require manual startup/version verification.
+
 ## Prepare every update
 
 1. Open **Check for updates**, review release notes and schema/recovery requirements, and confirm the running version/build in **Settings > Operations**.
@@ -29,6 +31,10 @@ From the extracted standalone package:
 ```
 
 The helper selects the operating system and architecture, downloads/verifies the matching archive, and uses administrative commands to stop the daemon/service, replace the binary/web/manifest, and restart. Its installed paths are `/usr/local/lib/gearbeacon` on macOS and `/opt/gearbeacon` on Linux.
+
+Current checkout native helpers also replace `build-info.json` when supplied by the archive, then poll local `/healthz` for the expected application/package version. They check liveness independently of Store readiness, so an upstream outage does not by itself fail startup verification. The default port is 8787; use `-Port 9876` on Windows or `--port 9876` on macOS/Linux for a custom port. Verification defaults to 60 seconds and accepts `-TimeoutSeconds` or `--timeout-seconds` from 1 to 300. Linux/macOS also supports `--install-dir` pointing to an existing directory named `gearbeacon`; Windows uses `-InstallDir` ending in `GearBeacon`.
+
+A failed stop, install, restart, or verification returns an error; a failure after service changes prints recovery guidance. Do not interpret that as a successful update or an automatic rollback. Inspect service/task logs and the selected port before deciding whether to recover. Startup verification does not prove every monitoring or notification path works.
 
 Native helpers update application files. They do not automatically re-run every installer or replace all service/helper configuration. Review release notes for deployment changes and apply an updated installer deliberately when required, preserving custom configuration and data.
 
@@ -74,7 +80,11 @@ Alternatively, from the Compose project directory use the repository helper:
 ./deploy/update-docker.sh 1.2.0 --backup-confirmed
 ```
 
-The helper exports the requested tag for **that invocation only**. Keep the tag in `.env` or your equivalent persistent Compose configuration so later commands retain it. Do not remove/recreate the data volume or use `down -v` for an update.
+The **current checkout helper** prepares a private temporary `.env`, preserves unrelated entries/comments, replaces existing `GEARBEACON_IMAGE_TAG` assignments, and atomically installs the file after the image is pulled. It verifies that Compose resolves the service to the requested official image, that the running container uses the pulled image ID, and that local `/healthz` reports the expected base version. This image-ID check also identifies prerelease images whose application version is the stable base number. An optional third argument sets the startup timeout in seconds (default 60, range 1–300).
+
+Run from the Compose project directory with the normal project `.env`; custom `COMPOSE_ENV_FILES` or disabled `.env` loading are rejected. Shell environment variables and later Compose overrides can still supersede the file. The resolved-image preflight uses Docker's [documented Compose config command](https://docs.docker.com/reference/cli/docker/compose/config/). The helper creates an update lock; if interruption leaves it behind, establish that no update is running before removing `.gearbeacon-update.lock`.
+
+If pull/preflight fails, `.env` remains unchanged. If restart/verification fails after pinning, the requested tag stays in `.env` and the helper prints recovery instructions; it does not silently revert files or data. Older helper copies export the tag only for their invocation, so persist it manually for those versions. Do not remove/recreate the data volume or use `down -v` for an update.
 
 ## Rollback
 
