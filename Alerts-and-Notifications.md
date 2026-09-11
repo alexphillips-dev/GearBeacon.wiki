@@ -41,6 +41,12 @@ Collection alerts use configured notification channels, quiet hours, grouping, d
 
 Quantities, targets, spending, archive state, and collection grouping are explained in [Purchase planning](https://github.com/alexphillips-dev/GearBeacon/wiki/Collections-and-Purchase-Planning).
 
+## Budget condition (current dev)
+
+Collection **Alerts** includes **Only notify when this collection is within budget**. With readiness notifications enabled, it adds the saved project budget to the stock and shared per-item target conditions. Recorded spending plus the confirmed cost of remaining units must fit the budget. Unknown payments, missing/pending prices, stale checks, and an unset budget cannot qualify. The condition is off for existing collections and does not change individual item rules or the selected collection-only override.
+
+Editing conditions establishes a fresh baseline and cancels obsolete pending/failed collection alerts. A confirmed transition out of qualification is required before another ready alert; uncertain observations cannot rearm one. See [budget calculation and variants](https://github.com/alexphillips-dev/GearBeacon/wiki/Collections-and-Purchase-Planning#budget-aware-alerts-current-dev) for examples and limits. This feature is not in published v1.2.0 downloads.
+
 ## Quiet hours, digests, grouping, and cooldowns
 
 Scheduling uses the configured IANA timezone. Native installations start with the system timezone; the supplied Compose defaults to UTC. Quiet hours and daily digests are off by default. Their initial times are 22:00–07:00 and 09:00 respectively, and the default cooldown is 30 minutes. A grouping window of 0 means grouping is disabled.

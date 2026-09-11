@@ -8,6 +8,12 @@ Search by product/name identity and combine type, region, date, and delivery fil
 
 CSV and JSON exports use the selected filters and include at most **10,000 matching events**. Narrow the date/region/type filters when exporting larger histories. Exports contain product/activity information and are private owner data; they are not redacted support bundles.
 
+## Reading during background updates (current dev)
+
+Activity keeps the page you are reading when new events arrive. **New activity available** shows the number of new matching events; selecting it loads the latest first page. Previous/Next retain the current snapshot boundary, so new events do not move entries between pages. Search, filter, and page-size changes start a new snapshot. Delivery outcomes on the same rows may refresh in place. If changed delivery filters, retention, or recovery alter which rows belong on the page, **Activity changed · Refresh** lets you reload it explicitly.
+
+This is a temporary reading position, not read/unread tracking. A page reload starts a fresh snapshot. Exports include current matching history independently of the displayed snapshot. These changes are available in the current dev checkout, not published v1.2.0 downloads.
+
 ## Delivery outcomes
 
 Open event details to distinguish a suppressed event from one that is queued, delivered, or failed. Quiet hours, digest scheduling, cooldowns, pauses, purchased watches, and collection-only overrides can all affect delivery. Queue/log details show channel outcomes and failure evidence; one channel's successful delivery does not mean every channel succeeded.

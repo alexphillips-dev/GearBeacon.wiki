@@ -2,6 +2,8 @@ GearBeacon is a private, single-owner UniFi Store inventory monitor. It checks s
 
 This wiki covers **GearBeacon 1.2.0**, including the current repository layout. Start with the installation guide for your platform, then use the task guides as needed. Downloaded release archives keep the layout they shipped with; source-launcher differences are explained in [Source installation](https://github.com/alexphillips-dev/GearBeacon/wiki/Source-Installation).
 
+Current dev additions are labeled in their guides: saved views, compact Watchlist, budget-aware collection alerts, alert explanations, stable Activity pages, background refresh improvements, and verified updates. They are not part of the published v1.2.0 downloads. Dev now uses schema v12/export format v8; review [recovery compatibility](https://github.com/alexphillips-dev/GearBeacon/wiki/Backups-and-Recovery#current-dev-compatibility) before upgrading.
+
 ## Start here
 
 1. [Choose an installation and finish first run](https://github.com/alexphillips-dev/GearBeacon/wiki/Getting-Started).

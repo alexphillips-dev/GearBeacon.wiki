@@ -1,5 +1,11 @@
 Use **Browse** to find products in the selected regional Store and **Watchlist** to manage what you monitor. Regions keep separate watches, prices, activity, and health. Browser filters change what you see; they do not stop server monitoring.
 
+## Background refreshes (current dev)
+
+The dashboard reuses unchanged cards and dropdown options during background refreshes, preserving selection, keyboard focus, scroll position, and unsaved notification preferences. Concurrent dashboard refreshes share the current request; an explicit action requests a follow-up when needed. Responses overtaken by a saved edit or region switch are discarded.
+
+Hidden browser tabs defer catalog work and refresh when visible again. If browser notifications are permitted, a lightweight event check continues while the page runs, subject to browser background throttling. Server monitoring and external notification delivery remain independent of the browser. Activity offers new entries without moving the page being read. These improvements are in the current dev checkout, not the published v1.2.0 downloads.
+
 ## Browse products
 
 Browse uses illustrated category tiles, larger product previews, and a filter sidebar that folds into a **Filters** panel on mobile. Combine availability and **Watching / Not watched** with search, then sort by name, price, or availability. Search also finds exact variant SKUs; watching an exact variant marks its parent card **Watching**. Cards show variant counts and a **From** price when all current variants have known prices; incomplete variant pricing shows **Prices vary** and sorts after known prices. Prices describe the selected regional catalog, including sold-out options, and are not checkout totals. Your browser remembers Browse filters and sorting; **Reset filters** clears them together. Category tiles support Left/Right arrows, Home, and End.

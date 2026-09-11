@@ -63,6 +63,12 @@ Preview/import support request bodies up to **256 MiB**. An HTTPS proxy may need
 
 For a host move, stop the old instance before allowing the new one to monitor and deliver alerts. For rollback, restore an older compatible **database and application together**; replacing only the executable may leave it unable to read the schema. See [Updates and rollback](https://github.com/alexphillips-dev/GearBeacon/wiki/Updates-and-Rollback).
 
+## Current dev compatibility
+
+Budget-aware collection alerts add **schema v12** and **recovery export format v8** in the current dev checkout. Startup creates and validates a safety backup before migrating an existing database, including from published v1.2.0/schema v11. Existing collections retain their plans and alerts with the new condition off. Plain/encrypted exports preserve `budgetRequired`; older supported exports default it off. Restart the server after updating to activate the new API.
+
+The published v1.2.0 binary cannot open the newer database or format-v8 export. To return to that build, stop GearBeacon and restore its compatible pre-update database with the matching `secrets.key`, then start the older application. Do not point an older binary at the migrated live database.
+
 ## Version 1.2.0 compatibility and retention
 
 Upgrading to GearBeacon 1.2.0 creates a validated safety backup before schema v11, including when updating from an earlier 1.2.0 build. Restart the GearBeacon process after updating so the migration and new API are active. Existing watches, rules, collections, and history are retained. Existing members start with one desired unit, preserve their watch's purchased state, and have unknown actual purchase costs; budgets are unset and collection-only mode is off. Existing collections start active; upgrades from schema v10 preserve all purchase plans. Format-v7 recovery exports retain archive state, purchase plans, budgets, alert modes, inventory intervals, monitoring coverage, and readiness state. Preview and import accept requests up to 256 MiB; earlier formats remain supported with defaults for fields they did not record. Restoring an export cancels obsolete queued collection alerts and individual jobs suppressed by restored collection-only modes, and requires a fresh complete check before readiness is known. For rollback, stop the service and restore the compatible pre-upgrade database with its matching encryption key: older builds cannot open a schema-v11 database or format-v7 export.

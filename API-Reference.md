@@ -109,6 +109,8 @@ Omit the collection fields for an ordinary watch. Use `collectionName` instead o
 
 `POST /api/collections` accepts `name`, existing watched `slugs`, and optional `budget`. `PUT /api/collections/:id` can update `name`, `budget`, `notifyReady`, `alertsOnly`, and `archived`, plus replace `slugs` or append `addSlugs` (not both). A region supports at most 50 collections, and a collection at most 1,000 members.
 
+In the current dev API, `PUT /api/collections/:id` also accepts boolean `budgetRequired`. `GET /api/collections` advertises `capabilities.budgetAlerts`; clients should require it and verify the returned saved setting before reporting success. Existing collections default to `false`. Collection readiness adds `budget` with `state` (`off`, `unknown`, `over`, or `within`), `total`, `difference`, `currency`, and `reason`. Unknown totals/differences are `null`. The flag is included in schema-v12/format-v8 recovery. Budget and condition edits establish a baseline and cancel obsolete pending/failed collection deliveries.
+
 ## Updating a purchase plan
 
 For `PUT /api/collections/:id/items/:slug?region=us`:
@@ -140,6 +142,8 @@ Supported parameters include `scope` (enabled region or `all`, with `region` as 
 The API clamps integer page sizes to 10–100 and defaults to 20; the UI offers 20/50/100. Responses contain `events`, `count`, `page`, `limit`, `pages`, and normalized filters. Date-only values use UTC day boundaries; a date-only `to` includes that calendar day via an exclusive next-day boundary. ISO timestamp upper bounds are exclusive.
 
 Exports ignore pagination and include at most 10,000 filtered events; JSON reports `truncated`. Watchlist import requests are limited to 256 KiB and up to 1,000 selected products, while full recovery preview/import requests allow up to 256 MiB. Treat all exported owner data as private.
+
+The current dev Activity API additionally returns an opaque `snapshot`, `newCount`, and `snapshotReset`. Pass the URL-encoded snapshot unchanged with subsequent requests using the same filters to exclude events appended after that boundary. `newCount` counts matching events above it. `snapshotReset: true` means retention/recovery removed the anchor; the response uses a fresh boundary. The browser holds the displayed rows until the owner refreshes if membership changes. Snapshot boundaries do not freeze delivery outcomes or protect records from retention. Exports ignore snapshots.
 
 ## Saved views and alert explanations (current dev checkout)
 

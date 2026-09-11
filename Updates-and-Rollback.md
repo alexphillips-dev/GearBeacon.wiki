@@ -2,6 +2,10 @@ GearBeacon checks for releases and prepares backups, but **never silently downlo
 
 > Helper changes described as **current checkout** below are unreleased development work. The scripts bundled inside the published v1.2.0 archives retain their original behavior; those older helpers require manual startup/version verification.
 
+## Current dev database compatibility
+
+The current dev checkout adds budget-aware collection alerts using **schema v12** and **export format v8**. Startup validates a pre-migration backup; published v1.2.0 remains schema v11/format v7. Rolling back from dev to that release requires its compatible pre-update database and matching key, as well as the older executable/image. See [recovery compatibility](https://github.com/alexphillips-dev/GearBeacon/wiki/Backups-and-Recovery#current-dev-compatibility).
+
 ## Prepare every update
 
 1. Open **Check for updates**, review release notes and schema/recovery requirements, and confirm the running version/build in **Settings > Operations**.
