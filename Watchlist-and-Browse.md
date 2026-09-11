@@ -18,7 +18,7 @@ Collections share the underlying watch and rules. A watch assigned to two projec
 
 ## Import existing lists
 
-Select **Import watchlist**, paste Store URLs or product SKUs/slugs, or choose a TXT, CSV, or JSON file. Review the regional matches before confirming the addition. Explicit Store `?variant=` links and known exact SKUs keep their selected variant; an unknown explicit variant is shown for review instead of silently changing it to the parent product.
+Select **Import watchlist** (under **Manage** in the current dev checkout), paste Store URLs or product SKUs/slugs, or choose a TXT, CSV, or JSON file. Review the regional matches before confirming the addition. Explicit Store `?variant=` links and known exact SKUs keep their selected variant; an unknown explicit variant is shown for review instead of silently changing it to the parent product.
 
 The preview lets you resolve unmatched or ambiguous entries before saving. A watchlist import adds watches; a full recovery import in **Settings > Data** has a different purpose and should follow the [recovery guide](https://github.com/alexphillips-dev/GearBeacon/wiki/Backups-and-Recovery).
 
@@ -44,7 +44,9 @@ Use a watch's **Alert rules** for targets, event choices, and pauses. [Alerts an
 
 These controls are in the current development checkout and are not in the published v1.2.0 download.
 
-- Set your filters and sorting, then choose **Save view** and enter a name. Select it from **Saved view** to apply it. **Current filters** means the visible settings do not match a saved view.
+The Watchlist toolbar keeps search, status, collection, and sorting visible. **View options** opens category, layout, collection grouping, and saved views in a panel below the controls. **Manage** groups collection management, watchlist import, and **Select visible watches**; selecting items reveals the bulk-action bar. Browse puts **View options** beside sorting. These panels expand within the page without covering products or other controls. Escape, leaving the panel with keyboard focus, or clicking outside closes them; opening a dialog from a panel returns focus to its visible toggle when dismissed.
+
+- Set your filters and sorting, then open **View options > Save view** and enter a name. Select it from **Saved view** to apply it. **Current filters** means the visible settings do not match a saved view. Applied saved views, category filters, and Compact list are summarized below the Watchlist toolbar so hidden settings remain apparent.
 - **Manage views** lets you rename or delete a view. In Edit, select **Replace with the filters currently shown behind this dialog** to save different filters; leaving it unchecked only changes the name.
 - Watchlist views retain search, status, category, sorting, collection, overview filter, grouping, and **Cards / Compact list** layout. Browse views retain search, category, availability, Watching/Not watched, and sorting.
 - The installation stores up to **30 views per regional Store** across Watchlist and Browse. They are available to the owner on other browsers/devices and are included in database backups and recovery exports. Applying a view is a per-browser action; another device is not forced into that view.

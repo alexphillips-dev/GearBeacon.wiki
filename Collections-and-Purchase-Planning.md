@@ -2,7 +2,7 @@ A collection is a regional project built from existing watches. It can track des
 
 ## Create and edit
 
-1. Open **Watchlist > Manage collections**, beside **Import watchlist**.
+1. Open **Watchlist > Manage collections**. In the current dev checkout, use **Watchlist > Manage > Manage collections**; import and bulk selection are grouped in the same panel.
 2. Create a collection, give it a name, and optionally enter a project budget.
 3. Select watches in the searchable list with thumbnails and variant details.
 4. Choose **Create collection** or **Save changes**. Checkbox selections are drafts until saved; cancelling discards them.
