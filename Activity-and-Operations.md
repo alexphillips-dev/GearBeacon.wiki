@@ -4,6 +4,8 @@
 
 Search by product/name identity and combine type, region, date, and delivery filters. The feed includes restocks, sellouts, price changes, status changes, new products, and collection-ready events. Open an entry to inspect its evidence and notification outcome or to open the associated item/collection.
 
+In current dev, teal **NEW TO STORE** badges identify newly detected listings in the monitored regional catalog, with their availability at detection (such as Coming soon or In stock). **NOW AVAILABLE** marks a Coming soon → In stock event; its waiting duration reads **Coming soon for**. Ordinary restocks retain **Back after** and have no discovery badge. Upcoming listings show **Still coming soon** while that remains their confirmed current status. Each parent product and exact variant remains a separate compact card. Badges describe the original event and remain if the separate current availability changes; they do not establish a manufacturer's release date. Open a card for the full explanation.
+
 **Entries per page** defaults to **20**, with **50** and **100** options. The browser remembers your choice. Use **Previous** and **Next** for additional entries; changing a filter or page size returns to page 1. Activity is an event log, so a row can exist even when no notification was due.
 
 CSV and JSON exports use the selected filters and include at most **10,000 matching events**. Narrow the date/region/type filters when exporting larger histories. Exports contain product/activity information and are private owner data; they are not redacted support bundles.
