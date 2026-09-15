@@ -6,6 +6,8 @@ Current dev additions are labeled in their guides: saved views, compact Watchlis
 
 ## Start here
 
+For optional purchasing on current dev, use [Auto-buy: address setup and verification](https://github.com/alexphillips-dev/GearBeacon/wiki/Auto-buy). It explains the Home nickname, both terminal confirmation steps, and the Profiles and Verify commands. Auto-buy was added after the v1.3.0 stable release and requires current dev source; it is not included in those stable downloads.
+
 1. [Choose an installation and finish first run](https://github.com/alexphillips-dev/GearBeacon/wiki/Getting-Started).
 2. [Find products and build your Watchlist](https://github.com/alexphillips-dev/GearBeacon/wiki/Watchlist-and-Browse).
 3. [Set up alerts and test delivery](https://github.com/alexphillips-dev/GearBeacon/wiki/Alerts-and-Notifications).
@@ -30,6 +32,7 @@ Current dev additions are labeled in their guides: saved views, compact Watchlis
 |---|---|
 | [Watchlist and Browse](https://github.com/alexphillips-dev/GearBeacon/wiki/Watchlist-and-Browse) | Filters, exact variants, imports, overview counts, purchases |
 | [Collections and purchase planning](https://github.com/alexphillips-dev/GearBeacon/wiki/Collections-and-Purchase-Planning) | Grouping, quantities, actual spending, budgets, archive/undo |
+| [Auto-buy (dev)](https://github.com/alexphillips-dev/GearBeacon/wiki/Auto-buy) | Companion setup, address nicknames, saved-profile checks, browser verification, recovery |
 | [Alerts and notifications](https://github.com/alexphillips-dev/GearBeacon/wiki/Alerts-and-Notifications) | Item conditions, collection overrides, scheduling, retries |
 | [Email and webhooks](https://github.com/alexphillips-dev/GearBeacon/wiki/Email-and-Webhooks) | SMTP/TLS, email previews, ntfy/Discord/Gotify, signed webhooks |
 | [Stock insights and monitoring](https://github.com/alexphillips-dev/GearBeacon/wiki/Stock-Insights-and-Monitoring) | Confirmation rules, timelines, price windows, coverage gaps |

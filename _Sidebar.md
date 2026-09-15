@@ -13,6 +13,7 @@
 
 - [Watchlist and Browse](https://github.com/alexphillips-dev/GearBeacon/wiki/Watchlist-and-Browse)
 - [Collections and purchases](https://github.com/alexphillips-dev/GearBeacon/wiki/Collections-and-Purchase-Planning)
+- [Auto-buy setup and verification (dev)](https://github.com/alexphillips-dev/GearBeacon/wiki/Auto-buy)
 - [Alerts and notifications](https://github.com/alexphillips-dev/GearBeacon/wiki/Alerts-and-Notifications)
 - [Email and webhooks](https://github.com/alexphillips-dev/GearBeacon/wiki/Email-and-Webhooks)
 - [Stock insights](https://github.com/alexphillips-dev/GearBeacon/wiki/Stock-Insights-and-Monitoring)
